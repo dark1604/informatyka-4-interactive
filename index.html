@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Інформатика • 4 клас (І семестр) — Інтерактивний підручник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-section="1">
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <div id="xp-toast-container" class="xp-toast-container" aria-live="polite"></div>
+
+  <!-- TOP STUDIO BAR -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn sidebar-toggle" id="sidebar-toggle" aria-label="Меню уроків" aria-expanded="false">
+          ☰
+        </button>
+        <button type="button" class="brand-btn" id="brand-home-btn" title="На карту І семестру">
+          <span class="brand-badge">4 КЛАС</span>
+          <span class="brand-text">
+            <strong>Інформатика</strong>
+            <small>І семестр · 15 уроків</small>
+          </span>
+        </button>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Розділи підручника">
+        <button type="button" class="mode-tab is-active" data-view="map" role="tab" aria-selected="true">🗺️ Карта уроків</button>
+        <button type="button" class="mode-tab" data-view="lesson" role="tab" aria-selected="false">📖 Урок</button>
+        <button type="button" class="mode-tab" data-view="glossary" role="tab" aria-selected="false">📘 Словничок</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="hud-stats" title="Твій прогрес за І семестр">
+          <span class="rank-pill" id="student-rank">🌱 Юний дослідник</span>
+          <span class="xp-pill">⭐ <strong id="xp-value">0</strong> XP</span>
+          <span class="done-pill" id="done-count">0 / 15</span>
+        </div>
+
+        <button type="button" class="tool-btn" id="break-btn" title="Фізкультхвилинка та гімнастика для очей">👀 Пауза</button>
+        <button type="button" class="tool-btn" id="board-toggle" title="Режим дошки / проєктора (більший шрифт)" aria-pressed="false">🖥️ Дошка</button>
+        <button type="button" class="icon-btn" id="sound-toggle" title="Звукові ефекти" aria-pressed="true">🔊</button>
+        <button type="button" class="icon-btn" id="reset-btn" title="Скинути прогрес">↺</button>
+      </div>
+    </div>
+    <div class="progress-strip" aria-hidden="true">
+      <div class="progress-strip-fill" id="progress-strip-fill"></div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Зміст І семестру">
+      <div class="sidebar-header">
+        <div>
+          <span class="sidebar-kicker">Календарний план · І семестр</span>
+          <h2>15 уроків (с. 4–67)</h2>
+        </div>
+        <button type="button" class="icon-btn sidebar-close" id="sidebar-close" aria-label="Закрити меню">✕</button>
+      </div>
+      <div class="sidebar-tree" id="sidebar-tree"></div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <main class="main-canvas" id="main-canvas" tabindex="-1">
+      <div class="loading-box">Завантаження інтерактивного підручника…</div>
+    </main>
+  </div>
+
+  <!-- EYE BREAK / WARMUP MODAL -->
+  <div class="modal-backdrop" id="break-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="break-modal-title">
+      <div class="modal-head">
+        <h2 id="break-modal-title">👀 Пауза для очей та фізкультхвилинка</h2>
+        <button type="button" class="icon-btn" id="break-modal-close" aria-label="Закрити">✕</button>
+      </div>
+      <p class="modal-lead">Пам’ятай: кожні 15 хвилин за комп’ютером робимо коротку перерву, щоб очі залишалися зоркими!</p>
+      <div class="break-timer-box">
+        <span class="break-timer-display" id="break-timer-display">00:30</span>
+        <button type="button" class="btn btn-primary" id="break-timer-start">▶ Запустити таймер (30 с)</button>
+      </div>
+      <div class="break-cards" id="break-cards"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Інтерактивний підручник створено за матеріалами підручника <strong>«Інформатика. 4 клас»</strong> (М. М. Корнієнко, С. М. Крамаровська, І. Т. Зарецька, Вид-во «Ранок», 2026) та календарним плануванням І семестру.</span>
+    </div>
+  </footer>
+
+  <script src="data-part1.js"></script>
+  <script src="data-part2.js"></script>
+  <script src="interactives.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
